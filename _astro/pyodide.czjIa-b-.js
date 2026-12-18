@@ -1,0 +1,3 @@
+import{t as e}from"./preload-helper.DujfdzVc.js";var t=`https://cdn.jsdelivr.net/pyodide/v314.0.7/full/`,n=null;function r(r){return n||=(r?.(`downloading CPython → WebAssembly (~7 MB, first run only)…`),(async()=>await(await e(()=>import(`${t}pyodide.mjs`),[])).loadPyodide({indexURL:t}))().catch(e=>{throw n=null,e}))}async function i(e,t){let n=await r(t),i=``,a=``;n.setStdout({batched:e=>i+=`${e}
+`}),n.setStderr({batched:e=>a+=`${e}
+`}),await n.loadPackagesFromImports(e,{messageCallback:e=>t?.(e)});try{let t=await n.runPythonAsync(e),r=t==null?null:(typeof t==`object`&&`toString`in t,String(t));return{stdout:i,stderr:a,result:r}}catch(e){return{stdout:i,stderr:a+String(e instanceof Error?e.message:e),result:null}}}export{r as loadPython,i as runPython};
